@@ -1,0 +1,52 @@
+package com.example.lab10.Service;
+
+import com.example.lab10.Model.User;
+import com.example.lab10.Repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class UserService {
+    private final UserRepository userRepository;
+
+
+    public List<User> getAllUser(){
+        return userRepository.findAll();
+    }
+
+    public void addUser(User user){
+        userRepository.save(user);
+    }
+
+    public Boolean updateUser(Integer id,User user){
+        User oldUser = userRepository.getById(id);
+
+        if(oldUser.getId() == null){
+            return false;
+        }
+
+        oldUser.setName(user.getName());
+        oldUser.setEmail(user.getEmail());
+        oldUser.setPassword(user.getPassword());
+        oldUser.setAge(user.getAge());
+        oldUser.setRole(user.getRole());
+
+        userRepository.save(oldUser);
+        return true;
+
+    }
+
+    public Boolean deleteUser(Integer id){
+        User deleteUser = userRepository.getById(id);
+
+        if(deleteUser.getId() == null){
+            return false;
+        }
+        userRepository.delete(deleteUser);
+        return true;
+    }
+
+}
